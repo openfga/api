@@ -501,7 +501,7 @@ func (x *ValidationErrorMessageResponse) GetMessage() string {
 
 type UnauthenticatedResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=openfga.v1.ErrorCode" json:"code,omitempty"`
+	Code          AuthErrorCode          `protobuf:"varint,1,opt,name=code,proto3,enum=openfga.v1.AuthErrorCode" json:"code,omitempty"`
 	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -537,11 +537,11 @@ func (*UnauthenticatedResponse) Descriptor() ([]byte, []int) {
 	return file_openfga_v1_errors_ignore_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *UnauthenticatedResponse) GetCode() ErrorCode {
+func (x *UnauthenticatedResponse) GetCode() AuthErrorCode {
 	if x != nil {
 		return x.Code
 	}
-	return ErrorCode_no_error
+	return AuthErrorCode_no_auth_error
 }
 
 func (x *UnauthenticatedResponse) GetMessage() string {
@@ -855,9 +855,9 @@ const file_openfga_v1_errors_ignore_proto_rawDesc = "" +
 	"openfga.v1\x1a.protoc-gen-openapiv2/options/annotations.proto\"\xad\x01\n" +
 	"\x1eValidationErrorMessageResponse\x12)\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x15.openfga.v1.ErrorCodeR\x04code\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage:F\x92AC2A{\"code\":\"validation_error\", \"message\":\"Generic validation error\"}\"\x9c\x01\n" +
-	"\x17UnauthenticatedResponse\x12)\n" +
-	"\x04code\x18\x01 \x01(\x0e2\x15.openfga.v1.ErrorCodeR\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage:F\x92AC2A{\"code\":\"validation_error\", \"message\":\"Generic validation error\"}\"\xa0\x01\n" +
+	"\x17UnauthenticatedResponse\x12-\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x19.openfga.v1.AuthErrorCodeR\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage:<\x92A927{\"code\":\"unauthenticated\", \"message\":\"unauthenticated\"}\"\xe1\x01\n" +
 	"#UnprocessableContentMessageResponse\x12=\n" +
 	"\x04code\x18\x01 \x01(\x0e2).openfga.v1.UnprocessableContentErrorCodeR\x04code\x12\x18\n" +
@@ -990,7 +990,7 @@ var file_openfga_v1_errors_ignore_proto_goTypes = []any{
 }
 var file_openfga_v1_errors_ignore_proto_depIdxs = []int32{
 	1, // 0: openfga.v1.ValidationErrorMessageResponse.code:type_name -> openfga.v1.ErrorCode
-	1, // 1: openfga.v1.UnauthenticatedResponse.code:type_name -> openfga.v1.ErrorCode
+	0, // 1: openfga.v1.UnauthenticatedResponse.code:type_name -> openfga.v1.AuthErrorCode
 	2, // 2: openfga.v1.UnprocessableContentMessageResponse.code:type_name -> openfga.v1.UnprocessableContentErrorCode
 	3, // 3: openfga.v1.InternalErrorMessageResponse.code:type_name -> openfga.v1.InternalErrorCode
 	4, // 4: openfga.v1.PathUnknownErrorMessageResponse.code:type_name -> openfga.v1.NotFoundErrorCode

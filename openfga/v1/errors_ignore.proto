@@ -115,7 +115,7 @@ message ValidationErrorMessageResponse {
 
 message UnauthenticatedResponse {
   option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_schema) = {example: "{\"code\":\"unauthenticated\", \"message\":\"unauthenticated\"}"};
-  ErrorCode code = 1;
+  AuthErrorCode code = 1;
   string message = 2;
 }
 

@@ -1085,7 +1085,10 @@
                 "$ref": "#/components/schemas/Object"
               },
               {
-                "example": "document:example"
+                "example": {
+                  "id": "example",
+                  "type": "document"
+                }
               }
             ]
           },
@@ -1098,10 +1101,6 @@
             "example": [
               {
                 "type": "user"
-              },
-              {
-                "relation": "member",
-                "type": "group"
               }
             ],
             "items": {
@@ -2038,7 +2037,7 @@
         },
         "properties": {
           "code": {
-            "$ref": "#/components/schemas/ErrorCode"
+            "$ref": "#/components/schemas/AuthErrorCode"
           },
           "message": {
             "type": "string"

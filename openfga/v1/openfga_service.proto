@@ -1065,7 +1065,7 @@ message ListUsersRequest {
 
   Object object = 3 [
     json_name = "object",
-    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {example: "\"document:example\""},
+    (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {example: "{\"type\": \"document\", \"id\": \"example\"}"},
     (validate.rules).message.required = true,
     (google.api.field_behavior) = REQUIRED
   ];
@@ -1086,7 +1086,7 @@ message ListUsersRequest {
 
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
       description: "The type of results returned. Only accepts exactly one value."
-      example: "[{\"type\": \"user\"}, {\"type\": \"group\", \"relation\": \"member\"}]"
+      example: "[{\"type\": \"user\"}]"
       min_items: 1
       max_items: 1
     }
