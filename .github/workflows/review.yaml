@@ -51,10 +51,9 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: swaggerexpert/apidom-validate@f839307deab4db59c7814834a2076d309e23b535 # v1
+      - uses: docker://pythonopenapi/openapi-spec-validator:0.8.2@sha256:0477644a508747f8b2633fa2c50e492ed6be97fad07a76fd8a0a00469837a1b7
         with:
-          definition-file: './docs/openapiv2/apidocs.swagger.json'
-          fails-on: 1
+          args: docs/openapiv2/apidocs.swagger.json
 
   validate-openapiv3:
     runs-on: ubuntu-latest
@@ -63,7 +62,6 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: swaggerexpert/apidom-validate@f839307deab4db59c7814834a2076d309e23b535 # v1
+      - uses: docker://pythonopenapi/openapi-spec-validator:0.8.2@sha256:0477644a508747f8b2633fa2c50e492ed6be97fad07a76fd8a0a00469837a1b7
         with:
-          definition-file: './docs/openapiv3/apidocs.openapi.json'
-          fails-on: 1
+          args: docs/openapiv3/apidocs.openapi.json

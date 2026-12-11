@@ -1,2 +1,4 @@
 * @openfga/backend
 docs/ @openfga/dx @openfga/docs
+.github/workflows/ @openfga/backend @openfga/dx
+.github/dependabot.yaml @openfga/backend @openfga/dx
