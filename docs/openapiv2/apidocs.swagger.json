@@ -2819,7 +2819,10 @@
         },
         "object": {
           "$ref": "#/definitions/Object",
-          "example": "document:example"
+          "example": {
+            "type": "document",
+            "id": "example"
+          }
         },
         "relation": {
           "type": "string",
@@ -2830,10 +2833,6 @@
           "example": [
             {
               "type": "user"
-            },
-            {
-              "type": "group",
-              "relation": "member"
             }
           ],
           "items": {
@@ -3678,7 +3677,7 @@
       },
       "properties": {
         "code": {
-          "$ref": "#/definitions/ErrorCode"
+          "$ref": "#/definitions/AuthErrorCode"
         },
         "message": {
           "type": "string"

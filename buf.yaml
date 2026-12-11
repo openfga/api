@@ -6,6 +6,9 @@ deps:
   - buf.build/googleapis/googleapis
 breaking:
   ignore_unstable_packages: true
+  ignore_only:
+    FIELD_SAME_TYPE:
+      - openfga/v1/errors_ignore.proto
 
 lint:
   allow_comment_ignores: true
