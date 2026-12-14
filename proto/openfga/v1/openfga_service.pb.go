@@ -3207,7 +3207,7 @@ const file_openfga_v1_openfga_service_proto_rawDesc = "" +
 	"Assertions\x12:\n" +
 	"\n" +
 	"assertions\x18\x01 \x03(\v2\x15.openfga.v1.AssertionB\x03\xe0A\x02R\n" +
-	"assertions2\xcb\xee\x01\n" +
+	"assertions2\xe8\xf0\x01\n" +
 	"\x0eOpenFGAService\x12\x90\x1d\n" +
 	"\x04Read\x12\x17.openfga.v1.ReadRequest\x1a\x18.openfga.v1.ReadResponse\"\xd4\x1c\x92A\xae\x1c\n" +
 	"\x13Relationship Tuples\x12\x1eGet stored relationship tuples\x1a\xf0\x1bThe Read API returns the tuples from a certain store that match a query filter specified in the body of the request. \n" +
@@ -3315,11 +3315,13 @@ const file_openfga_v1_openfga_service_proto_rawDesc = "" +
 	"}\n" +
 	"```\n" +
 	"This means that `document:2021-budget` has 1 `reader` (`user:bob`) and 1 `writer` (`user:anne`).\n" +
-	"*\x04Read\x82\xd3\xe4\x93\x02\x1c:\x01*\"\x17/stores/{store_id}/read\x12\xb5\x12\n" +
-	"\x05Write\x12\x18.openfga.v1.WriteRequest\x1a\x19.openfga.v1.WriteResponse\"\xf6\x11\x92A\xcf\x11\n" +
-	"\x13Relationship Tuples\x12\x14Add or delete tuples\x1a\x9a\x11The Write API transactionally updates the tuples for a certain store. Tuples and type definitions allow OpenFGA to determine whether a relationship exists between an object and an user.\n" +
+	"*\x04Read\x82\xd3\xe4\x93\x02\x1c:\x01*\"\x17/stores/{store_id}/read\x12\xd2\x14\n" +
+	"\x05Write\x12\x18.openfga.v1.WriteRequest\x1a\x19.openfga.v1.WriteResponse\"\x93\x14\x92A\xec\x13\n" +
+	"\x13Relationship Tuples\x12\x14Add or delete tuples\x1a\xb7\x13The Write API transactionally updates the tuples for a certain store. Tuples and type definitions allow OpenFGA to determine whether a relationship exists between an object and an user.\n" +
 	"\n" +
 	"In the body, `writes` adds new tuples and `deletes` removes existing tuples. When deleting a tuple, any `condition` specified with it is ignored.\n" +
+	"\n" +
+	"The deletes are applied before the writes. A tuple can appear once in `deletes` and once in `writes` of the same request, which replaces it in a single transaction, for example to change its `condition`. A tuple can't appear more than once in `writes` or more than once in `deletes`.\n" +
 	"\n" +
 	"The API is not idempotent by default: if, later on, you try to add the same tuple key (even if the `condition` is different), or if you try to delete a non-existing tuple, it throws an error.\n" +
 	"\n" +
